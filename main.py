@@ -10,10 +10,11 @@ dev net PnL +$0.85, 75 trades, max drawdown 0.9%):
     filler position: sell it and buy the trend size in the same reply.
   * SCALP layer: when flat and the trailing 15-minute return is 15..45 bps,
     buy $150, exit at +40 / -40 bps or after 45 bars.
-  * FILLER layer: when flat and the 5-minute return is positive while the
-    30-minute return is above -10 bps, buy $100, exit at +20 / -20 bps,
-    after 25 bars, or when the 5-minute return turns below -5 bps. This
-    keeps the trade count up toward the race window's 20-trade bar.
+  * FILLER layer: when flat and the 5-minute return is above +1 bps (a 1-bp
+    wiggle is noise, not a signal) while the 30-minute return is above
+    -10 bps, buy $100, exit at +20 / -20 bps, after 25 bars, or when the
+    5-minute return turns below -5 bps. This keeps the trade count up
+    toward the race window's 20-trade bar.
 
 Every gain is measured against the DECISION close (the close of the bar the
 buy was decided on), never against the fill price or the cost basis, so the
@@ -48,7 +49,7 @@ SCALP_TP = 40
 SCALP_STOP = 40
 SCALP_MAXHOLD = 45
 
-FILLER_LO = 0
+FILLER_LO = 1  # filler needs a >1 bp 5-min move: a 1-bp wiggle is noise, not a signal
 FILLER_REGLO = -10
 FILLER_SIZE = 100_000_000  # $100 (the minimum notional)
 FILLER_TP = 20
